@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authentication;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -15,16 +14,16 @@ namespace ProjetoLogin2A.Controllers
     public class ContaController : Controller
     {
 
-        // Declaração de um campo somente leitura para injetar o repositório de usuários
-        private readonly IUsuarioRepositorio _usuarioRepositorio;
+            // Declaração de um campo somente leitura para injetar o repositório de usuários
+            private readonly IUsuarioRepositorio _usuarioRepositorio;
 
-        // Construtor da controladora que recebe a dependência do repositório via Injeção de Dependência (DI)
-        public ContaController(IUsuarioRepositorio usuarioRepositorio)
-        {
-            _usuarioRepositorio = usuarioRepositorio;
-        }
+            // Construtor da controladora que recebe a dependência do repositório via Injeção de Dependência (DI)
+            public ContaController(IUsuarioRepositorio usuarioRepositorio)
+            {
+                _usuarioRepositorio = usuarioRepositorio;
+            }
 
-        [HttpGet]
+            [HttpGet]
         public IActionResult CriarConta() => View();
 
         [HttpPost]

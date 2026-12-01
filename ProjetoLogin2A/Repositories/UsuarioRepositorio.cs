@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using MySql.Data.MySqlClient;
 using ProjetoLogin2A.Models;
 
@@ -17,7 +16,7 @@ namespace ProjetoLogin2A.Repositories
             _passwordHasher = new PasswordHasher<UsuarioModel>();
         }
 
-        // Método para cadastrar um novo usuário
+        // Método assíncrono para cadastrar um novo usuário no banco de dados, retornando verdadeiro se bem-sucedido
         public async Task<bool> Cadastrar(UsuarioModel usuario, string senha)
         {
             try
